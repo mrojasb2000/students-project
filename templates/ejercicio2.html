@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>Ejercicio 2 - Comparador de Nombres</title>
+</head>
+<body>
+    <div class="card">
+        <form method="POST">
+            <div class="input-group">
+                <label for="nombre1">Nombre 1:</label>
+                <input type="text" id="nombre1" name="nombre1" required>
+            </div>
+
+            <div class="input-group">
+                <label for="nombre2">Nombre 2:</label>
+                <input type="text" id="nombre2" name="nombre2" required>
+            </div>
+
+            <div class="input-group">
+                <label for="nombre3">Nombre 3:</label>
+                <input type="text" id="nombre3" name="nombre3" required>
+            </div>
+
+            <button type="submit" class="btn">Enviar</button>
+        </form>
+
+        {% if resultado %}
+            <div class="resultado">
+                <p>El nombre con mayor cantidad de caracteres es: <strong>{{ resultado }}</strong></p>
+                <p>El nombre tiene: <strong>{{ largo }}</strong> caracteres</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
